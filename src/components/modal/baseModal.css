@@ -1,0 +1,77 @@
+/*background*/
+dialog::backdrop {
+    background: hsl(0 0 0 / .5);
+    backdrop-filter: blur(5px);
+}
+
+dialog[open].base-modal {
+    display: flex;
+}
+
+dialog.base-modal {
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 350px;
+    height: 350px;
+    border: 1px solid var(--navy);
+    box-shadow: var(--shadow);
+    padding: 0;
+}
+
+.base-modal .modal-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 100%;
+    height: 50px;
+    border-bottom: 1px solid var(--navy);
+    padding: 10px 15px;
+}
+
+.base-modal .modal-body {
+    flex-grow: 1;
+    width: 100%;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.base-modal .modal-footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 100%;
+    height: 45px;
+    border-top: 1px solid var(--navy);
+    padding: 5px 10px;
+}
+
+.base-modal .modal-header .btn {
+    background: transparent;
+}
+
+.base-modal .btn-close {
+    border-radius: 10px;
+    background: var(--muted);
+    color: white;
+    font-weight: bold;
+}
+
+.base-modal .btn-primary {
+    background: var(--link);
+    color: white;
+    font-weight: bold;
+}
+
+.base-modal .btn:not(:last-child){
+    margin-right: 10px;
+}
+.base-modal .btn {
+    border: 1px solid var(--accent-bg);
+    border-radius: 5px;
+    height: 30px;
+    text-align: center;
+}

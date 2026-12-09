@@ -1,0 +1,21 @@
+/* Bar chart */
+.chart {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.grid-line {
+    stroke: #e6ecf5;
+    stroke-width: 1;
+}
+
+.axis-text {
+    font-size: 9px;
+    fill: #3d4f6f;
+}
+
+.bar-value {
+    font-size: 9px;
+    fill: #0f2a52;
+}

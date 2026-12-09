@@ -1,0 +1,36 @@
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.quick-item {
+    background: #f5f8fc;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    height: 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 10px;
+    color: var(--navy);
+}
+
+.quick-item:hover {
+    background: var(--quick-links-bkgd);
+    border-color: var(--quick-links-bdc);
+}
+
+@media (prefers-color-scheme: dark) {
+    .quick-item {
+        background: #1a2640;
+        border-color: var(--border);
+    }
+
+    .quick-item:hover {
+        background: #22304f;
+        border-color: #35476b;
+    }
+}

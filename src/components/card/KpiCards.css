@@ -1,0 +1,118 @@
+.kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) 1.05fr;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.kpi {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 20px;
+    position: relative;
+    min-height: 112px;
+}
+
+.kpi-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.kpi-icon-blue {
+    background: #2f80ed;
+}
+
+.kpi-icon-amber {
+    background: #fbb724;
+}
+
+.kpi-icon-purple {
+    background: #8e4ee0;
+}
+
+.kpi-icon-red {
+    background: #ef3b3b;
+}
+
+.kpi-icon-green {
+    background: #2fb166;
+}
+
+.kpi-icon-purple svg, .kpi-icon-red svg {
+    color: #8e4ee0;
+}
+
+.kpi-icon-red svg {
+    color: #ef3b3b;
+}
+
+.kpi-icon-green svg {
+    color: #2fb166;
+}
+
+.kpi-value {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.kpi-label {
+    font-size: 13px;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.kpi-info {
+    color: var(--muted);
+}
+
+.link {
+    color: var(--link);
+    text-decoration: none;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+.kpi-link {
+    margin-top: 12px;
+}
+
+.kpi-health {
+    padding-bottom: 28px;
+}
+
+.health-bar {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 16px;
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+}
+
+.health-bar span {
+    display: block;
+    height: 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+    .kpi-icon-purple svg {
+        color: #8e4ee0;
+    }
+}

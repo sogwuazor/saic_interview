@@ -1,0 +1,38 @@
+.grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 316px;
+    gap: 14px;
+    align-items: start;
+}
+
+.grid-charts {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    align-items: stretch;
+}
+
+.grid-quick {
+    grid-column: 1 / 2;
+}
+
+.panel {
+    padding: 14px 15px;
+}
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.panel-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.panel-head .panel-title {
+    margin-bottom: 0;
+}

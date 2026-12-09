@@ -1,0 +1,30 @@
+.aging {
+    list-style: none;
+    margin: 18px 0 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.aging-row {
+    display: grid;
+    grid-template-columns: 82px 1fr 24px;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+}
+
+.aging-track {
+    height: 24px;
+}
+
+.aging-bar {
+    height: 100%;
+    border-radius: 1px;
+    transition: width .4s ease;
+}
+
+.aging-value {
+    font-size: 12px;
+}
