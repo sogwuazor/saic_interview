@@ -122,6 +122,7 @@ const paths = {
     </>
   ),
   chevronDown: <path d="M6 9l6 6 6-6" />,
+  chevronUp: <path d=""/>,
   info: (
     <>
       <circle cx="12" cy="12" r="10" fill="currentColor" stroke="none" />

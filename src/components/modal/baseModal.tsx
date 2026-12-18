@@ -5,9 +5,10 @@ import Icon from '../../utils/icons.tsx';
 export interface BaseModalProps {
   // Define any props that the BaseModal component might accept
   title: string;
+  class?: string;
   options: {
     aria_label?: string;
-    data?: any
+    data?: any,
   };
   onClose: () => void;
   onSubmit?: (data) => void;
@@ -48,7 +49,7 @@ export class BaseModal extends Component<BaseModalProps, BaseModalState> {
     this.close();
   }
 
-  private handleSubmit(e) {
+  handleSubmit(e) {
     e.preventDefault();
     if (this.props.onSubmit) {
       this.props.onSubmit(this.props.options.data);
@@ -65,18 +66,18 @@ export class BaseModal extends Component<BaseModalProps, BaseModalState> {
   render() {
     return (
       <>
-        <dialog ref={this.dialogRef} aria-label={this.props.title} className="base-modal">
+        <dialog ref={this.dialogRef} aria-label={this.props.title} className={`base-modal ${this.props.class}`}>
           <div className="modal-header">
-            <h2>{this.props.title}</h2>
-            <button className={"btn "} onClick={this.handleClose.bind(this)}><Icon name="close" /></button>
+            <div className={'modal-title'}>{this.props.title}</div>
+            <button className={"btn btnHClose"} onClick={this.handleClose.bind(this)}><Icon name="close" /></button>
           </div>
           <div className="modal-body">
             {this.getModalBody()}
           </div>
           <div className="modal-footer">
-            <div className={"right"}></div>
-            <div className={"left"}>
-              <button className={"btn btn-close"} onClick={this.handleClose.bind(this)}>Close</button>
+            <div className={"left"}></div>
+            <div className={"right"}>
+              <button className={"btn btn-close btn-secondary"} onClick={this.handleClose.bind(this)}>Close</button>
               {this.props.onSubmit && (
                 <button className={"btn btn-primary"} onClick={this.handleSubmit.bind(this)}>Submit</button>
               )}

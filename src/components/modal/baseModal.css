@@ -1,6 +1,6 @@
 /*background*/
 dialog::backdrop {
-    background: hsl(0 0 0 / .5);
+    background: var(--modal-overlay);
     backdrop-filter: blur(5px);
 }
 
@@ -9,14 +9,41 @@ dialog[open].base-modal {
 }
 
 dialog.base-modal {
+    --modal-accent: var(--modal-info);
+    --modal-accent-soft: var(--modal-info-soft);
+    --modal-accent-text: var(--modal-info-text);
     flex-direction: column;
     justify-content: space-between;
     box-sizing: border-box;
-    width: 350px;
-    height: 350px;
-    border: 1px solid var(--navy);
-    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 480px;
+    /*height: 350px;*/
     padding: 0;
+    color: var(--modal-text);
+    background: var(--modal-surface);
+    border: 1px solid var(--modal-border);
+    border-top: 2px solid var(--modal-accent);
+    border-right: 2px solid var(--modal-accent);
+    border-radius: 8px;
+    box-shadow: var(--modal-shadow);
+}
+
+dialog.base-modal.modal-info {
+    --modal-accent: var(--modal-info);
+    --modal-accent-soft: var(--modal-info-soft);
+    --modal-accent-text: var(--modal-info-text);
+}
+
+dialog.base-modal.modal-success {
+    --modal-accent: var(--modal-success);
+    --modal-accent-soft: var(--modal-success-soft);
+    --modal-accent-text: var(--modal-success-text);
+}
+
+dialog.base-modal.modal-warning {
+    --modal-accent: var(--modal-warning);
+    --modal-accent-soft: var(--modal-warning-soft);
+    --modal-accent-text: var(--modal-warning-text);
 }
 
 .base-modal .modal-header {
@@ -26,8 +53,20 @@ dialog.base-modal {
     box-sizing: border-box;
     width: 100%;
     height: 50px;
-    border-bottom: 1px solid var(--navy);
+    border-bottom: 1px solid var(--modal-border);
     padding: 10px 15px;
+}
+
+.base-modal .modal-header .modal-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--modal-title);
+    line-height: 27px;
+}
+
+.btnHClose svg circle{
+    fill: var(--modal-accent);
 }
 
 .base-modal .modal-body {
@@ -40,13 +79,22 @@ dialog.base-modal {
 
 .base-modal .modal-footer {
     display: flex;
-    flex-direction: row;
     justify-content: space-between;
-    box-sizing: border-box;
-    width: 100%;
-    height: 45px;
-    border-top: 1px solid var(--navy);
-    padding: 5px 10px;
+    gap: 8px;
+    padding: 12px 20px;
+    background: var(--modal-surface-muted);
+    border-top: 1px solid var(--modal-border);
+    border-radius: 0 0 8px 8px;
+}
+
+.base-modal .modal-footer .left,
+.base-modal .modal-footer .right {
+    display: flex;
+    flex: 1;
+}
+
+.base-modal .modal-footer .right {
+    justify-content: flex-end;
 }
 
 .base-modal .modal-header .btn {
@@ -66,12 +114,128 @@ dialog.base-modal {
     font-weight: bold;
 }
 
-.base-modal .btn:not(:last-child){
+.base-modal .btn:not(:last-child) {
     margin-right: 10px;
 }
+
 .base-modal .btn {
-    border: 1px solid var(--accent-bg);
-    border-radius: 5px;
-    height: 30px;
+    height: 36px;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
     text-align: center;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.base-modal .btn:focus-visible {
+    outline: 2px solid var(--modal-focus);
+    outline-offset: 2px;
+}
+
+.base-modal .btn-primary {
+    color: var(--modal-on-primary);
+    background: var(--modal-primary);
+}
+
+.base-modal .btn-primary:hover {
+    background: var(--modal-primary-hover);
+}
+
+.base-modal .btn-danger {
+    color: var(--modal-on-primary);
+    background: var(--modal-danger);
+}
+
+.base-modal .btn-danger:hover {
+    background: var(--modal-danger-hover);
+}
+
+.base-modal .btn-secondary {
+    color: var(--modal-title);
+    background: var(--modal-surface);
+    border-color: var(--modal-border);
+}
+
+.base-modal .btn-secondary:hover {
+    background: var(--modal-hover);
+}
+
+@media (prefers-color-scheme: light) {
+    :root {
+        --modal-overlay: rgba(10, 25, 55, 0.55);
+        --modal-surface: #ffffff;
+        --modal-surface-muted: #f5f8fd;
+        --modal-border: #d3dcec;
+        --modal-title: #0f2a57;
+        --modal-text: #34466b;
+        --modal-text-muted: #6b7a96;
+        --modal-shadow: 0 20px 48px rgba(15, 42, 87, 0.22);
+        --modal-focus: #2563eb;
+        --modal-hover: #f1f5fc;
+
+        --modal-primary: #2563eb;
+        --modal-primary-hover: #1d4fd1;
+        --modal-on-primary: #ffffff;
+        --modal-danger: #d92d20;
+        --modal-danger-hover: #b42318;
+
+        /* Variant accents: icon/stripe, tinted background, readable text */
+        --modal-info: #2563eb;
+        --modal-info-soft: #e3ecfd;
+        --modal-info-text: #1d4fd1;
+        --modal-success: #2fa75a;
+        --modal-success-soft: #e2f5e9;
+        --modal-success-text: #1b6e3b;
+        --modal-warning: #f5b301;
+        --modal-warning-soft: #fff4d6;
+        --modal-warning-text: #8a5a00;
+        --modal-error: #e5383b;
+        --modal-error-soft: #fde8e8;
+        --modal-error-text: #b42318;
+        --modal-ai: #7c3aed;
+        --modal-ai-soft: #efe7fd;
+        --modal-ai-text: #5b21b6;
+    }
+
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --modal-overlay: rgba(3, 8, 20, 0.72);
+        --modal-surface: #111c33;
+        --modal-surface-muted: #0d1730;
+        --modal-border: #2c3b5c;
+        --modal-title: #e6ecf8;
+        --modal-text: #c3cee4;
+        --modal-text-muted: #93a1bf;
+        --modal-shadow: 0 20px 48px rgba(0, 0, 0, 0.6);
+        --modal-focus: #7aa5ff;
+        --modal-hover: #1d2b4a;
+
+        --modal-primary: #2f66dc;
+        --modal-primary-hover: #2557bd;
+        --modal-on-primary: #ffffff;
+        --modal-danger: #dc3b32;
+        --modal-danger-hover: #c22f27;
+
+        --modal-info: #7aa5ff;
+        --modal-info-soft: rgba(91, 141, 239, 0.18);
+        --modal-info-text: #a9c4ff;
+        --modal-success: #4ade80;
+        --modal-success-soft: rgba(74, 222, 128, 0.14);
+        --modal-success-text: #86efac;
+        --modal-warning: #fbbf24;
+        --modal-warning-soft: rgba(251, 191, 36, 0.14);
+        --modal-warning-text: #fcd34d;
+        --modal-error: #f87171;
+        --modal-error-soft: rgba(248, 113, 113, 0.15);
+        --modal-error-text: #fca5a5;
+        --modal-ai: #a78bfa;
+        --modal-ai-soft: rgba(167, 139, 250, 0.16);
+        --modal-ai-text: #c4b5fd;
+    }
+
 }

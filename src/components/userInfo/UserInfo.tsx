@@ -3,6 +3,7 @@ import { BaseModal } from '../modal/baseModal.tsx';
 import Icon from '../../utils/icons';
 
 import './UserInfo.css';
+import './UserInfoModal.css';
 
 export interface userInfo {
   firstName: string;
@@ -11,7 +12,7 @@ export interface userInfo {
   email?: string;
 }
 
-interface nofications {
+interface notifications {
   count: number;
   messages: string[];
 }
@@ -44,35 +45,60 @@ export default function UserInfo({ user, notifications = { count: 3, messages: [
   const notificationCount = notifications?.count || 0;
   const [accountInfo, setAccountInfo]:[userInfo, (d) => void] = useState(user);
   const modal: Ref<HTMLDialogElement | null> = useRef(null);
+  const [notification, setNotification] = useState('');
 
   class UserInfoModal extends BaseModal {
+    roles: string[]
+    firstName: string
+    lastName: string
+
     constructor(props) {
       super(props);
+      this.roles = props.options.data.role;
+      this.lastName = props.options.data.lastName;
+      this.firstName = props.options.data.firstName;
     }
 
     handleRoleChange(e) {
-      this.props.options.data.role = [e.target.value];
+      const selected = e.target.checked;
+      const value = e.target.value;
+      const foundAt = this.roles.indexOf(value);
+      if (selected) {
+        if (foundAt === -1){
+          this.roles.push(value);
+        }
+      } else {
+        if (foundAt !== -1) {
+          this.roles.splice(foundAt, 1);
+        }
+      }
     }
 
     handleInputChange(field, e) {
-      this.props.options.data[field] = e.target.value;
+      this[field] = e.target.value;
+    }
+
+    handleSubmit(e) {
+      e.preventDefault();
+      this.props.onSubmit({firstName: this.firstName, lastName:this.lastName, role: this.roles});
+      this.close();
     }
 
     getModalBody(): ReactNode | JSX.Element {
       return (<>
-        <label> First Name: <input onChange={this.handleInputChange.bind(this, 'firstName')} defaultValue={accountInfo.firstName} placeholder={'Enter first name'} /> </label>
-        <label> Last Name: <input onChange={this.handleInputChange.bind(this, 'lastName')} defaultValue={accountInfo.lastName} placeholder={'Enter last name'} /> </label>
-        <label> Role:
-          <select
-            defaultValue={roleMap[accountInfo.role] ? accountInfo.role : 'user'}
-            onChange={this.handleRoleChange.bind(this)}>
-            {Object.entries(roleMap).map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </label>
+        <label> First Name: <input onChange={this.handleInputChange.bind(this, 'firstName')} defaultValue={this.firstName} placeholder={'Enter first name'} /> </label>
+        <label> Last Name: <input onChange={this.handleInputChange.bind(this, 'lastName')} defaultValue={this.lastName} placeholder={'Enter last name'} /> </label>
+        <div>
+          <span> Role:</span>
+          <div className={'roles'}>
+            {
+              Object.entries(roleMap).map(([value, label]) =>
+                (<label key={value}> <input onChange={this.handleRoleChange.bind(this)} type={'checkbox'} defaultValue={value} defaultChecked={this.roles?.indexOf(value) !== -1} /> {label}
+                </label>)
+              )
+            }
+          </div>
+        </div>
       </>);
     }
   }
@@ -107,6 +133,7 @@ export default function UserInfo({ user, notifications = { count: 3, messages: [
 
       <UserInfoModal
         ref={modal}
+        class={"user-info-modal"}
         title="Change logged in user"
         options={{ data: accountInfo }}
         onClose={handleModalClose}

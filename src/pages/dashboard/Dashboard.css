@@ -36,3 +36,8 @@
 .panel-head .panel-title {
     margin-bottom: 0;
 }
+
+.hidden-date-field {
+    /*display: none;*/
+    width: 0;
+}

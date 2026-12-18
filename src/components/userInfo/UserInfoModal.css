@@ -1,0 +1,10 @@
+.user-info-modal .roles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+    padding: 10px 20px;
+}
+
+.user-info-modal .modal-body{
+    gap: 10px;
+}
