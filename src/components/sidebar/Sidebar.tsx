@@ -1,5 +1,5 @@
 import {useState, type ReactNode, type JSX} from 'react';
-import { useNavigate } from 'react-router-dom';
+// import { useNavigate } from 'react-router-dom';
 
 import './Sidebar.css';
 import { APP_ROUTES } from '../../router/routes.tsx';
@@ -9,6 +9,7 @@ import Icon from '../../utils/icons.tsx';
 interface SidebarProps {
   // Define any props you want to pass to the Sidebar component
   updateActive?: (id: string) => void;
+  activeWidget?: string
 }
 
 interface SidebarState {
@@ -23,17 +24,17 @@ const badgeMaps: Record<string, number> = {
 
 
 export default function Sidebar(props: SidebarProps): ReactNode|JSX.Element {
-  const [active, setActive] = useState(APP_ROUTES[0].id);
-  const navigate = useNavigate();
+  const [active, setActive] = useState(props.activeWidget || null);
+  // const navigate = useNavigate();
 
   const handleClick = (id) => {
     const route = APP_ROUTES.find(route => route.id === id);
     if (route) {
       setActive(id);
-      navigate(route.path);
+      // navigate(route.path);
     } else {
       setActive(APP_ROUTES[0].id);
-      navigate(APP_ROUTES[0].path);
+      // navigate(APP_ROUTES[0].path);
     }
     props.updateActive?.(id);
   }

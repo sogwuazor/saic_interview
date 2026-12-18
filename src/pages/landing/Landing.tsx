@@ -6,6 +6,10 @@ import Header from "../../components/header/Header";
 import Sidebar from '../../components/sidebar/Sidebar';
 
 import './Landing.css';
+import Dashboard from '../dashboard/Dashboard.tsx';
+import Alerts from '../alerts/alerts.tsx';
+import Reports from '../reports/reports.tsx';
+import Search from '../search/search.tsx';
 
 
 // function will be async when API is complete
@@ -17,8 +21,12 @@ function getUserInfo() {
   };
 }
 
+function getListOfUsers() {
+  return [];
+}
+
 function Landing() {
-  const [active, setActive] = useState(APP_ROUTES[0].id);
+  const [active, setActive] = useState('dashboard');
   const [alertBadge, setAlertBadge] = useState(0);
 
   const updateActiveWidget = (id) => {
@@ -30,6 +38,14 @@ function Landing() {
     setAlertBadge(newCount);
   }
 
+  const allAppsMap = {
+    dashboard: <Dashboard/>,
+    alerts: <Alerts/>,
+    reports: <Reports/>,
+    search: <Search/>
+
+  };
+
 
   return (
     <>
@@ -40,9 +56,10 @@ function Landing() {
           onNotificationUpdate={updateAlertBadge}
         />
         <div className="app-body">
-          <Sidebar updateActive={updateActiveWidget} />
+          <Sidebar activeWidget={active} updateActive={updateActiveWidget} />
           <main className="main-view">
-            <Outlet />
+            {allAppsMap[active] ?? <h1>No Widget Selected!</h1>}
+            {/*<Outlet />*/}
           </main>
         </div>
       </div>

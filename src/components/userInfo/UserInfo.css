@@ -4,6 +4,12 @@
     background: #2f6fdd; display: grid; place-items: center;
     font-weight: 600; font-size: 13px;
 }
-.header-user-text { display: flex; flex-direction: column; line-height: 1.25; }
-.header-user-text strong { font-size: 12px; font-weight: 600; }
-.header-user-text span { font-size: 10px; color: #b9c7e3; }
+.header-user-text {
+    display: flex; flex-direction: column; line-height: 1.25; }
+.header-user-text strong {
+    font-size: 12px; font-weight: 600; }
+.header-user-text span {
+    font-size: 10px; color: #b9c7e3; }
+.header-user .chevronDown {
+    cursor: pointer;
+}

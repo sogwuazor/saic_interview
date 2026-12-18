@@ -5,10 +5,17 @@ import { APP_ROUTES, type AppRouteConfig } from './router/routes.tsx';
 import Landing from "./pages/landing/Landing.tsx";
 import './App.css'
 import './components/modal/baseModal.css';
+import Dashboard from './pages/dashboard/Dashboard.tsx';
+import Alerts from './pages/alerts/alerts.tsx';
+import Reports from './pages/reports/reports.tsx';
+import Search from './pages/search/search.tsx';
 
 function App() {
-
   return (
+    <Landing/>
+  );
+
+  /*return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Landing />}>
@@ -24,12 +31,7 @@ function App() {
         </Route>
       </Routes>
     </BrowserRouter>
-  );
-
-  /*return (
-    // <Default />
-      <Landing />
-  )*/
+  );*/
 }
 
 export default App

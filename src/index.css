@@ -29,12 +29,6 @@
     --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
     --mono: ui-monospace, Consolas, monospace;
 
-    font: 18px/145% var(--sans);
-    letter-spacing: 0.18px;
-    color-scheme: light dark;
-    color: var(--text);
-    background: var(--bg);
-    font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -71,11 +65,11 @@
     .updated,
     .icon-btn,
     .panel-title,
-    .quick-item{
+    .quick-item {
         color: var(--text) !important;
     }
 
-    .axis-text{
+    .axis-text {
         color: var(--text) !important;
     }
 
@@ -111,9 +105,6 @@ h1, h2, h3, p {
 
 #root {
     max-width: 100%;
-    margin: 0 auto;
-    text-align: center;
-    border-inline: 1px solid var(--border);
     min-height: 100svh;
     display: flex;
     flex-direction: column;
@@ -122,16 +113,44 @@ h1, h2, h3, p {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1280px) {
-    .kpi-row { grid-template-columns: repeat(3, 1fr); }
-    .grid { grid-template-columns: 1fr; }
-    .grid-charts { grid-template-columns: 1fr 1fr; }
+    .kpi-row {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-charts {
+        grid-template-columns: 1fr 1fr;
+    }
 }
+
 @media (max-width: 860px) {
-    .sidebar { display: none; }
-    .kpi-row { grid-template-columns: 1fr 1fr; }
-    .grid-charts { grid-template-columns: 1fr; }
-    .header-brand { width: auto; }
-    .header-title, .header-search { display: none; }
-    .main-head { flex-direction: column; gap: 12px; }
+    .sidebar {
+        display: none !important;
+    }
+
+    .kpi-row {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    .grid-charts {
+        grid-template-columns: 1fr !important;
+    }
+
+    .header-brand {
+        width: auto !important;
+    }
+
+    .header-title,
+    .header-search {
+        display: none !important;
+    }
+
+    .main-head {
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
 }
 

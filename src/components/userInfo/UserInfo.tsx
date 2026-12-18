@@ -102,7 +102,7 @@ export default function UserInfo({ user, notifications = { count: 3, messages: [
           <strong>{accountInfo.firstName} {accountInfo.lastName}</strong>
           <span>{getRole(accountInfo)}</span>
         </div>
-        <div onClick={handleModalOpen}><Icon name="chevronDown" size={16} /></div>
+        <div className={'chevronDown'} onClick={handleModalOpen}><Icon name="chevronDown" size={16} /></div>
       </div>
 
       <UserInfoModal
