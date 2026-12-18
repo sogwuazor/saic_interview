@@ -1,8 +1,13 @@
-/* Donut */
+.card.panel {
+    display: flex;
+    flex-direction: column;
+}
+
 .donut-wrap {
     display: flex;
     align-items: center;
     gap: 18px;
+    flex: 0.9;
 }
 
 .donut {
