@@ -19,15 +19,10 @@ const initialRange: DateRange = {
 };
 export default function Dashboard() {
   const [updated, setUpdated] = useState(moment(Date.now()).format('MMM D, YYYY h:mm A'));
-  const hiddenInput = useRef(null);
   const [range, setRange] = useState<DateRange>(initialRange);
   const refresh = () => {
     console.log('Refresh button clicked');
     setUpdated(moment(Date.now()).format('MMM D, YYYY h:mm A'));
-  };
-
-  const toggleDateFieldSelector = () => {
-    hiddenInput.current.click();
   };
 
   return (
@@ -43,12 +38,6 @@ export default function Dashboard() {
             <Icon name="refresh" size={17} />
           </button>
           <DateRangePicker value={range} onChange={setRange} />
-          {/*<button className="date-range" onClick={toggleDateFieldSelector}>*/}
-          {/*  <Icon name="calendar" size={18} />*/}
-          {/*  <span><label className='txtDateFrom'><input ref={hiddenInput} type='date' className="hidden-date-field"/>DEC 01, 2026</label> – <span*/}
-          {/*    className={'txtDateTo'}><input ref={hiddenInput} type='date' className="hidden-date-field"/>{moment(Date.now()).format('MMM D, YYYY')}</span></span>*/}
-          {/*  <Icon name="chevronDown" size={16} />*/}
-          {/*</button>*/}
         </div>
       </div>
 
